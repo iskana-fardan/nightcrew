@@ -3,28 +3,34 @@ package com.iska.nightcrew.filesystem;
 import java.util.ArrayList;
 import java.util.List;
 
-public class VirtualFolder {
+public class VirtualFolder implements Node {
     private  String name;
 
-    private List<VirtualFile> virtualFiles = new ArrayList<>();
+    private List<Node> children = new ArrayList<>();
 
     public VirtualFolder(String name){
         this.name = name;
     }
 
-    public void addFile(VirtualFile file){
-        virtualFiles.add(file);
+    public void addChild(Node child){
+        children.add(child);
+    }
+
+    public List<Node> getChildren(){
+        return children;
+    }
+
+    @Override
+    public String getName() {
+        return name;
     }
 
 
-    public List<VirtualFile> getAllFiles(){
-        return virtualFiles;
-    }
 
-    public VirtualFile findFile(String name){
-        for(VirtualFile file:virtualFiles){
-            if(file.getName().equals(name)){
-                return file;
+    public Node findChild(String name){
+        for(Node child:children){
+            if(child.getName().equals(name)){
+                return child;
             }
         }
         return null;

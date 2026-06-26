@@ -1,6 +1,6 @@
 package com.iska.nightcrew.filesystem;
 
-public class VirtualFile {
+public class VirtualFile implements Node {
     private final String name;
     private final String content;
 
@@ -9,6 +9,7 @@ public class VirtualFile {
         this.content = content;
     }
 
+    @Override
     public String getName(){
         return name;
     }

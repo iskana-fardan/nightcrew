@@ -12,17 +12,21 @@ import java.util.Scanner;
 public class GameEngine {
         public void startGame(){
             //            filesystem
-            var virtualFolder = new VirtualFolder("/");
+            var root = new VirtualFolder("/");
 
             var readme = new VirtualFile("readme.txt", "this is a readme file");
             var mission = new VirtualFile("mission.txt", "this is a mission file");
+            var contracts = new VirtualFolder("contracts");
             var contract01 = new VirtualFile("contract01.txt", "this is a contract01 file");
             var token = new VirtualFile(".token", "this is a token file");
 
-            virtualFolder.addFile(readme);
-            virtualFolder.addFile(mission);
-            virtualFolder.addFile(contract01);
-            virtualFolder.addFile(token);
+            root.addChild(readme);
+            root.addChild(mission);
+            contracts.addChild(contract01);
+            root.addChild(contracts);
+            root.addChild(token);
+
+
 
 
             Scanner scanner = new Scanner(System.in);
@@ -31,8 +35,9 @@ public class GameEngine {
 
             commands.add(new EchoCommand());
             commands.add(new ExitCommand());
-            commands.add(new LSCommand(virtualFolder.getAllFiles()));
-            commands.add(new CATCommand(virtualFolder.getAllFiles()));
+            commands.add(new LsCommand(root));
+            commands.add(new CatCommand(root));
+            commands.add(new CdCommand());
 
 
 
