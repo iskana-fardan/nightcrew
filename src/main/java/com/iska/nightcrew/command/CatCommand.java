@@ -1,14 +1,15 @@
 package com.iska.nightcrew.command;
 
+import com.iska.nightcrew.engine.Session;
 import com.iska.nightcrew.filesystem.VirtualFile;
 import com.iska.nightcrew.filesystem.VirtualFolder;
 
 public class CatCommand implements Command {
 
-    private VirtualFolder virtualFolder;
+    private Session session;
 
-    public CatCommand(VirtualFolder virtualFolder) {
-        this.virtualFolder = virtualFolder;
+    public CatCommand(Session session) {
+        this.session = session;
     }
 
     @Override
@@ -22,7 +23,10 @@ public class CatCommand implements Command {
             System.out.println("please enter the file name!!!");
             return;
         }
-        var file = virtualFolder.findChild(args[0]);
+
+        var currentFolder = session.getVirtualFolder();
+
+        var file = currentFolder.findChild(args[0]);
         if(file == null){
             System.out.println("file not found!!!");
             return;

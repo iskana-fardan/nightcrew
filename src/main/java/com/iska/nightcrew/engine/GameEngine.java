@@ -13,6 +13,7 @@ public class GameEngine {
         public void startGame(){
             //            filesystem
             var root = new VirtualFolder("/");
+            var session = new Session(root);
 
             var readme = new VirtualFile("readme.txt", "this is a readme file");
             var mission = new VirtualFile("mission.txt", "this is a mission file");
@@ -35,9 +36,9 @@ public class GameEngine {
 
             commands.add(new EchoCommand());
             commands.add(new ExitCommand());
-            commands.add(new LsCommand(root));
-            commands.add(new CatCommand(root));
-            commands.add(new CdCommand());
+            commands.add(new LsCommand(session));
+            commands.add(new CatCommand(session));
+            commands.add(new CdCommand(session));
 
 
 

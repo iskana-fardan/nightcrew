@@ -1,15 +1,16 @@
 package com.iska.nightcrew.command;
 
+import com.iska.nightcrew.engine.Session;
 import com.iska.nightcrew.filesystem.Node;
 import com.iska.nightcrew.filesystem.VirtualFolder;
 
 public class LsCommand implements Command {
 
-    private VirtualFolder virtualFolder;
+    private Session session;
 
 
-    public LsCommand(VirtualFolder virtualFolder) {
-        this.virtualFolder = virtualFolder;
+    public LsCommand(Session session) {
+        this.session = session;
     }
 
     @Override
@@ -19,7 +20,10 @@ public class LsCommand implements Command {
 
     @Override
     public void execute(String args[]){
-        for(Node child: virtualFolder.getChildren()){
+
+        var currentFolder = session.getVirtualFolder();
+
+        for(Node child: currentFolder.getChildren()){
             System.out.println(child.getName());
         }
     }
